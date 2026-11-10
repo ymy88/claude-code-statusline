@@ -22,7 +22,9 @@ Each refresh also writes the session's usage to `~/.claude/usage/<session id>.js
                    "seven_day": { "used_percentage": 50, "resets_at": 1794020400 } } }
 ```
 
-`updated_at` and `resets_at` are unix seconds. The file refreshes only while the status line refreshes. `rate_limits` is absent off subscription plans.
+`updated_at` and `resets_at` are unix seconds. `rate_limits` is absent off subscription plans.
+
+Hosts built on the Agent SDK (such as T3 Code) never run the status line. For them, hooks on `UserPromptSubmit`, `PostToolUse` and `Stop` write the same file, at most once a minute: context % from the last API call in the transcript (window is 1M when `model` in `settings.json` has `[1m]`, else 200k), and the 5h / 7d quota from `api.anthropic.com/api/oauth/usage` (undocumented; the same numbers `/usage` shows) with the login token from the macOS keychain or `~/.claude/.credentials.json`.
 
 Requires `jq`.
 
