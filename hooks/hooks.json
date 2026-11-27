@@ -2,15 +2,6 @@
   "hooks": {
     "SessionStart": [
       { "hooks": [{ "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/install-statusline.sh\"" }] }
-    ],
-    "UserPromptSubmit": [
-      { "hooks": [{ "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/write-usage.sh\"", "async": true }] }
-    ],
-    "PostToolUse": [
-      { "hooks": [{ "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/write-usage.sh\"", "async": true }] }
-    ],
-    "Stop": [
-      { "hooks": [{ "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/write-usage.sh\"", "async": true }] }
     ]
   }
 }
